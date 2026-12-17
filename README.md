@@ -1,19 +1,41 @@
-# React + Vite
+# Sai Charan Kotari — Portfolio
 
------------------MY PERSONAL PORTFOLIO------------------
+Hey! This is the source code for my personal portfolio website, live at [charanpostfolio.web.app](https://charanpostfolio.web.app/).
 
+I’m a B.Tech CSE (AI & Robotics) student at VIT Chennai (2023–2027), and I built this site to keep my projects, security research, certificates, and contact info in one clean place.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## What's Inside
 
-Currently, two official plugins are available:
+- **About (`/`)**: Quick intro split across three tabs — Software Development, Ethical Hacking, and AI & 3D — along with my resume download.
+- **Projects (`/projects`)**: A mix of full-stack builds, security/reverse-engineering work, AI/ML pipelines, and Roblox games, including:
+  - [ClipFlow](https://clipflow.cliy.me) — browser-first FFmpeg WASM video clipper backed by Cloudflare Workers
+  - **GPT-Go** — Playwright + Chrome DevTools Protocol CLI/API with Burp Suite token-flow mapping
+  - **TWIN Health** — chronic disease prediction with separate doctor and patient portals
+  - **DeepFake Video Detection** — frame-level face extraction + fine-tuned Xception CNN
+  - **Windows DLL Injection & API Hooking** — C++ MinHook framework for runtime-integrity research
+  - **Lovable IDOR Disclosure** — privilege-escalation finding reported via HackerOne
+  - [SteamHub](https://steamhub.me), **Job Application Mailer**, **Nexus Discord Bot**, **Roblox Games (Luau + Rojo)**, and more
+- **Profile & Certificates (`/ProfileCertificates`)**: Links to my GitHub, LinkedIn, live apps, AWS/IBM/IIT Bombay certificates, and education timeline.
+- **Contact (`/contact`)**: Direct email and phone links.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
 
-## React Compiler
+- **Frontend**: React 19, React Router, Tailwind CSS, DaisyUI
+- **Build & Tooling**: Vite, ESLint
+- **Hosting**: Firebase Hosting
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Running Locally
 
-## Expanding the ESLint configuration
+```bash
+git clone https://github.com/SaiCharanKotari/Porifolio.git
+cd Porifolio
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+To create a production build and deploy to Firebase:
+
+```bash
+npm run build
+firebase deploy
+```
