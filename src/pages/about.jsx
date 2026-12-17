@@ -53,15 +53,15 @@ function About() {
   return (
     <div className="w-full min-h-screen pb-10">
       <Star />
-      <div className="relative z-[1] grid grid-rows-[auto,1fr] min-h-screen w-full">
+      <div className="relative z-[1] grid grid-rows-[minmax(88px,15vh),1fr] min-h-screen w-full">
         <Nav />
         {width > 767 ? (
-          <div id="tablap" className="grid grid-cols-[40%,60%] text-white mt-8 items-start">
-            <div className="flex flex-col justify-center gap-4 items-center mb-12 px-4">
+          <div id="tablap" className="grid grid-cols-[40%,60%] text-white">
+            <div className="flex flex-col justify-center gap-4 items-center mb-16 px-4">
               <img
                 src={profile}
                 alt="Sai Charan Kotari"
-                className="w-[70%] max-w-[340px] aspect-square object-cover object-top rounded-full ring-2 ring-primary shadow-xl"
+                className="w-[70%] max-w-[360px] aspect-square object-cover object-top rounded-full ring-2 ring-primary shadow-xl"
               />
               <button onClick={HandleResume} className="btn btn-active w-[45%] max-w-[160px]">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-6">
@@ -70,8 +70,8 @@ function About() {
                 Resume
               </button>
             </div>
-            <div className="flex flex-col gap-6 pr-6 lg:pr-14">
-              <div id="3 options" className="flex flex-row flex-wrap justify-between items-center gap-3 md:mx-4">
+            <div className="grid grid-rows-[25%,75%] pr-6 lg:pr-14">
+              <div id="3 options" className="flex flex-row flex-wrap justify-between items-center gap-3 md:mx-6">
                 <button onClick={() => setTab('sd')} className={tabBtnClass('sd')}>
                   Software Development
                 </button>
@@ -82,7 +82,7 @@ function About() {
                   AI &amp; 3D
                 </button>
               </div>
-              <div id="matter" className="md:mx-4 md:text-base lg:text-lg 2xl:text-xl leading-relaxed tracking-wide">
+              <div id="matter" className="md:mx-6 md:text-base lg:text-lg 2xl:text-xl leading-relaxed tracking-wide">
                 <div id="bio" key={tab} className="animate-fadeIn space-y-4">
                   <p className="font-bold text-lg lg:text-xl">{activeBio.title}</p>
                   {activeBio.paragraphs.map((p) => (

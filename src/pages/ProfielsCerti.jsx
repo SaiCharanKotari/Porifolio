@@ -73,7 +73,7 @@ function ProjectsCerti() {
   return (
     <div className="w-full min-h-screen pb-12 text-white">
       <Star />
-      <div className="relative z-10 grid grid-rows-[auto,1fr] min-h-screen w-full text-sm md:text-lg">
+      <div className="relative z-10 grid grid-rows-[minmax(88px,15vh),1fr] min-h-screen w-full text-sm md:text-lg">
         <Nav />
         <div className="mt-10 px-6 max-w-5xl mx-auto w-full space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">

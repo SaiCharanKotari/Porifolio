@@ -101,9 +101,9 @@ function Projects() {
   return (
     <div className="w-full min-h-screen pb-12 text-white">
       <Star />
-      <div className="relative z-10 grid grid-rows-[auto,1fr] min-h-screen w-full">
+      <div className="relative z-10 grid grid-rows-[minmax(88px,15vh),1fr] min-h-screen w-full">
         <Nav />
-        <div className="mt-8 px-4 sm:px-8">
+        <div className="mt-6 px-4 sm:px-8">
           <ul className="flex flex-col justify-start gap-4 w-full max-w-4xl mx-auto text-sm md:text-base">
             {PROJECTS.map((project) => (
               <li

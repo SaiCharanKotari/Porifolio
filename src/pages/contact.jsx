@@ -6,10 +6,10 @@ function Contact() {
     <div className="w-full min-h-screen text-white">
       <Star />
 
-      <div className="relative z-10 grid grid-rows-[auto,1fr] min-h-screen w-full">
+      <div className="relative z-10 grid grid-rows-[minmax(88px,15vh),1fr] min-h-screen w-full">
         <Nav />
 
-        <div className="flex flex-col items-center justify-start gap-6 pt-20 px-4 text-center text-base md:text-2xl">
+        <div className="flex flex-col items-center justify-center gap-6 pb-20 px-4 text-center text-base md:text-2xl">
           <div className="flex flex-row flex-wrap justify-center gap-3">
             <p className="font-semibold text-gray-400">Name:</p>
             <span className="tracking-wide">Sai Charan Kotari</span>
