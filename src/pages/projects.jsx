@@ -1,92 +1,222 @@
-import Nav from '../components/nav.jsx';
-import Width from '../components/bg.jsx';
-import WindowWidth from '../hooks/width.jsx';
+import { useState } from 'react';
+import ProjectVisual from '../components/ProjectVisual.jsx';
+import ProjectModal from '../components/ProjectModal.jsx';
+import {
+  PROJECTS,
+  PROJECT_CATEGORIES,
+  ARCHIVE_PROJECTS,
+} from '../data/portfolioData.js';
 
 function Projects() {
-  const width = WindowWidth();
-  return (
-    <div className="w-full h-screen overflow-hidden">
-      <Width />
-      <div className="relative z-10 grid grid-rows-[15%,85%] h-full w-full">
-        <Nav />
-        <div>
-          <ul className="flex flex-col justify-start mt-10 gap-4 h-[85%] w-[80%] mx-auto items-center
-          text-sm md:text-lg">
-            <li> Steam Clone is an online platform where users can browse, purchase, and manage video games
-              <a href="https://github.com/SaiCharanKotari/Steam.git" target="_blank">
-                <button className="btn btn-ghost btn-xs">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                    <path fillRule="evenodd" d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z" clipRule="evenodd" />
-                  </svg>
-                </button></a>
-            </li>
-            <li> Full stack Application Job Applyer
-              <a href="https://github.com/SaiCharanKotari/Job-Applyer-via-mail.git" target="_blank">
-                <button className="btn btn-ghost btn-xs">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                    <path fillRule="evenodd" d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z" clipRule="evenodd" />
-                  </svg>
-                </button></a>
-            </li>
-            <li> Email-otp-verification-FULLSTACK-Useing-nodemail-
-              <a href="https://github.com/SaiCharanKotari/Email-otp-verification-FULLSTACK-Useing-nodemail-.git" target="_blank">
-                <button className="btn btn-ghost btn-xs">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                    <path fillRule="evenodd" d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z" clipRule="evenodd" />
-                  </svg>
-                </button></a>
-            </li>
-            <li> Deep-Fake-Video-Detection-using-xception-detector-model
-              <a href="https://github.com/SaiCharanKotari/Deep-Fake-Video-Detection-using-xception-detector-model.git" target="_blank">
-                <button className="btn btn-ghost btn-xs">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                    <path fillRule="evenodd" d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z" clipRule="evenodd" />
-                  </svg>
-                </button></a>
-            </li>
-            <li> Real-Time-Chat-Application
-              <a href="https://github.com/SaiCharanKotari/Real-Time-Chat-Application-Un-Deployed-chating-.git" target="_blank">
-                <button className="btn btn-ghost btn-xs">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                    <path fillRule="evenodd" d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z" clipRule="evenodd" />
-                  </svg>
-                </button></a>
-            </li>
-            <li> used-Jwt-bcrypt-and-implement-fullstack-Login
-              <a href="https://github.com/SaiCharanKotari/used-Jwt-bcrypt-and-implement-fullstack-.git" target="_blank">
-                <button className="btn btn-ghost btn-xs">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                    <path fillRule="evenodd" d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z" clipRule="evenodd" />
-                  </svg>
-                </button></a>
-            </li>
-            <li> A Kanban List to edit , post Used RateLimiter with Redis on upstach
-              <a href="https://github.com/SaiCharanKotari/List-Using-rateLimiter-Redis.git" target="_blank">
-                <button className="btn btn-ghost btn-xs">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                    <path fillRule="evenodd" d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z" clipRule="evenodd" />
-                  </svg>
-                </button></a>
-            </li>
-            <li> A fully responsive website designed to showcase projects, skills, and creativity.
-              <a href="https://github.com/SaiCharanKotari/The-Ultimate-Porifolio.git" target="_blank">
-                <button className="btn btn-ghost btn-xs">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                    <path fillRule="evenodd" d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z" clipRule="evenodd" />
-                  </svg>
-                </button></a>
-            </li>
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
 
-            {/* / here i goig to rearange all models and select top models only */}
-          </ul>
-          {width > 600 && (
-            < div >
-              <p className="absolute left-[85%] top-[15%] w-[13%]">NOTE:- 90% of projects made manually NO ai</p>
-            </div>)
-          }
+  const visibleProjects =
+    activeCategory === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeCategory);
+
+  const getCount = (cat) =>
+    cat === 'All'
+      ? PROJECTS.length
+      : PROJECTS.filter((p) => p.category === cat).length;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14 space-y-14">
+      <section className="space-y-6">
+        <div className="space-y-2">
+          <p className="font-mono text-xs uppercase tracking-widest text-cyan-300">
+            Interactive Engineering Showcase
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
+            Projects &amp; Security Research
+          </h1>
+          <p className="max-w-2xl text-sm sm:text-base text-slate-300">
+            Every card previews the live system architecture or exploit flow. Click any build to inspect the challenge, technical breakdown, and source links.
+          </p>
         </div>
-      </div>
-    </div >);
+
+        {/* Category Filter Bar */}
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by domain">
+          {PROJECT_CATEGORIES.map((category) => {
+            const active = category === activeCategory;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveCategory(category)}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition ${
+                  active
+                    ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25'
+                    : 'border border-white/10 bg-slate-950/65 text-slate-300 hover:border-cyan-400/40 hover:text-white'
+                }`}
+              >
+                <span>{category}</span>
+                <span
+                  className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
+                    active ? 'bg-slate-950/20 text-slate-950' : 'bg-white/10 text-slate-400'
+                  }`}
+                >
+                  {getCount(category)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Project Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fadeIn">
+          {visibleProjects.map((project) => (
+            <article
+              key={project.id}
+              onClick={() => setSelectedProject(project)}
+              className="glass-card-hover cursor-pointer p-5 flex flex-col justify-between gap-4"
+            >
+              <div className="space-y-3.5">
+                <ProjectVisual visualType={project.visualType} />
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full bg-cyan-500/15 border border-cyan-400/30 px-2.5 py-0.5 font-mono text-[11px] text-cyan-300">
+                    {project.category}
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-400">
+                    {project.subtitle}
+                  </span>
+                </div>
+
+                <div>
+                  <h2 className="text-xl font-bold text-white leading-snug">
+                    {project.title}
+                  </h2>
+                  <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                    {project.hook}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {project.metrics.map((metric) => (
+                    <span
+                      key={metric}
+                      className="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300"
+                    >
+                      {metric}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {project.stack.slice(0, 5).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-slate-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedProject(project);
+                  }}
+                  className="font-mono text-xs font-semibold text-cyan-300 hover:text-cyan-200 transition"
+                >
+                  Inspect Architecture →
+                </button>
+
+                <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400 transition"
+                    >
+                      Live ↗
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white hover:border-cyan-400/50 transition"
+                    >
+                      Code ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Earlier Notable Builds */}
+      <section className="space-y-4">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-widest text-slate-400">
+            Selected Earlier Builds
+          </p>
+          <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
+            Foundation Full-Stack Repositories
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {ARCHIVE_PROJECTS.map((item) => (
+            <div key={item.title} className="glass-card p-5 flex flex-col justify-between gap-4">
+              <div className="space-y-2">
+                <h3 className="text-base font-bold text-white">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {item.description}
+                </p>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {item.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 border-t border-white/10 pt-3">
+                {item.liveUrl && (
+                  <a
+                    href={item.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg bg-cyan-500/20 border border-cyan-400/40 px-3 py-1 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/30 transition"
+                  >
+                    Live ↗
+                  </a>
+                )}
+                <a
+                  href={item.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200 hover:border-cyan-400/50 transition"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+    </div>
+  );
 }
 
-export default Projects
+export default Projects;
