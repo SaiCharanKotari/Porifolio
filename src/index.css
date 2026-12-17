@@ -1,39 +1,3 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    background-color: #030712;
-    color: #f8fafc;
-  }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #020617;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.25);
-    border-radius: 9999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(34, 211, 238, 0.45);
-  }
-}
-
-@layer components {
-  .glass-card {
-    @apply rounded-2xl border border-white/10 bg-slate-950/65 backdrop-blur-md shadow-xl shadow-black/40;
-  }
-
-  .glass-card-hover {
-    @apply glass-card transition-all duration-300 hover:border-cyan-400/40 hover:bg-slate-900/75 hover:-translate-y-0.5 hover:shadow-cyan-950/30;
-  }
-}

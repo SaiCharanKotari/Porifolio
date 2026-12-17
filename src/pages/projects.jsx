@@ -1,220 +1,141 @@
-import { useState } from 'react';
-import ProjectVisual from '../components/ProjectVisual.jsx';
-import ProjectModal from '../components/ProjectModal.jsx';
-import {
-  PROJECTS,
-  PROJECT_CATEGORIES,
-  ARCHIVE_PROJECTS,
-} from '../data/portfolioData.js';
+import Nav from '../components/nav.jsx';
+import Star from '../components/bg.jsx';
+
+const PROJECTS = [
+  {
+    name: 'ClipFlow (YouTube & Twitch Clipping Pipeline)',
+    desc: 'Runs FFmpeg (WASM) in the browser to download only the 10-second clip instead of the full video, backed by 24/7 ~zero-cost Cloudflare Workers, yt-dlp signed CDN URLs, Twitch m3u8, and an IP-fix extension.',
+    links: [{ label: 'Live', url: 'https://clipflow.cliy.me' }],
+  },
+  {
+    name: 'GPT-Go (CLI & Custom API)',
+    desc: 'Turns browser AI chat into a terminal CLI and custom API using Playwright over Chrome DevTools Protocol with Burp Suite token-flow mapping (X-Conduit, Sentinel tokens).',
+    links: [],
+  },
+  {
+    name: 'TWIN Health (Chronic Disease Prediction)',
+    desc: 'Evaluates predictive health metrics to generate personalized habit plans with separate doctor and patient portals, doctor-verified plans, and adherence tracking.',
+    links: [{ label: 'GitHub', url: 'https://github.com/SaiCharanKotari/TWIN-Health' }],
+  },
+  {
+    name: 'DeepFake Video Detection',
+    desc: 'Extracts faces from video frames, classifies each with a fine-tuned Xception CNN (.pkl), and combines frame results into one video verdict.',
+    links: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/SaiCharanKotari/Deep-Fake-Video-Detection-using-xception-detector-model',
+      },
+    ],
+  },
+  {
+    name: 'Windows DLL Injection & API Hooking (MinHook)',
+    desc: 'C++ DLL-injection framework using MinHook to intercept and redirect application-level WinAPI calls for runtime-integrity and anti-tamper research.',
+    links: [{ label: 'GitHub', url: 'https://github.com/SaiCharanKotari/Wineventhook-unhook' }],
+  },
+  {
+    name: 'Lovable IDOR / Privilege Escalation (HackerOne)',
+    desc: 'Discovered an IDOR / role-bypass flaw via Burp Suite by altering client-side JSON ("user" → "prime"); documented and reported to Lovable through HackerOne.',
+    links: [],
+  },
+  {
+    name: 'OWASP Pentesting & Resilient Web Crawler',
+    desc: 'End-to-end OWASP testing from reconnaissance to cleanup with a decoupled token-pool, serverless-worker, rotating-proxy crawler framework.',
+    links: [],
+  },
+  {
+    name: 'Job Application Mailer',
+    desc: 'Upload application materials once and send to any recruiter in one click — built with React, Node/Express, JWT auth, Nodemailer, and MongoDB.',
+    links: [{ label: 'GitHub', url: 'https://github.com/SaiCharanKotari/Job-Applyer-via-mail' }],
+  },
+  {
+    name: 'Nexus (Discord Bot)',
+    desc: 'Automates community management and role-gated game-mod file downloads using real-time event triggers, custom commands, and external API integrations.',
+    links: [{ label: 'GitHub', url: 'https://github.com/SaiCharanKotari/Nexus-dc-bot' }],
+  },
+  {
+    name: 'Roblox Games (Blox-Scapes & Bid-to-Survive)',
+    desc: 'Built in Luau with the Rojo framework (scripting and 3D modeling) and promoted via ad campaigns in Roblox Creator Hub.',
+    links: [
+      { label: 'Blox-Scapes', url: 'https://github.com/SaiCharanKotari/Blox-Scapes' },
+      { label: 'Bid-to-Survive', url: 'https://github.com/SaiCharanKotari/Bid-to-survive' },
+    ],
+  },
+  {
+    name: 'SteamHub (Steam Clone)',
+    desc: 'Full-stack digital game storefront where users can browse, purchase, and manage video games.',
+    links: [
+      { label: 'Live', url: 'https://steamhub.me' },
+      { label: 'GitHub', url: 'https://github.com/SaiCharanKotari/Steam' },
+    ],
+  },
+  {
+    name: 'Kanban Board with Redis Rate Limiter',
+    desc: 'Full-stack Kanban list supporting edit and post operations protected by rate limiting with Upstash Redis.',
+    links: [{ label: 'GitHub', url: 'https://github.com/SaiCharanKotari/List-Using-rateLimiter-Redis' }],
+  },
+  {
+    name: 'Real-Time Chat & Full-Stack Auth',
+    desc: 'Socket.io real-time chat paired with JWT + bcrypt authentication and Nodemailer email OTP verification.',
+    links: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/SaiCharanKotari/Real-Time-Chat-Application-Un-Deployed-chating-',
+      },
+    ],
+  },
+];
+
+function LinkIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
+      <path
+        fillRule="evenodd"
+        d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}
 
 function Projects() {
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [selectedProject, setSelectedProject] = useState(null);
-
-  const visibleProjects =
-    activeCategory === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeCategory);
-
-  const getCount = (cat) =>
-    cat === 'All'
-      ? PROJECTS.length
-      : PROJECTS.filter((p) => p.category === cat).length;
-
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14 space-y-14">
-      <section className="space-y-6">
-        <div className="space-y-2">
-          <p className="font-mono text-xs uppercase tracking-widest text-cyan-300">
-            Interactive Engineering Showcase
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
-            Projects &amp; Security Research
-          </h1>
-          <p className="max-w-2xl text-sm sm:text-base text-slate-300">
-            Every card previews the live system architecture or exploit flow. Click any build to inspect the challenge, technical breakdown, and source links.
-          </p>
-        </div>
-
-        {/* Category Filter Bar */}
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by domain">
-          {PROJECT_CATEGORIES.map((category) => {
-            const active = category === activeCategory;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveCategory(category)}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition ${
-                  active
-                    ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25'
-                    : 'border border-white/10 bg-slate-950/65 text-slate-300 hover:border-cyan-400/40 hover:text-white'
-                }`}
+    <div className="w-full min-h-screen pb-12 text-white">
+      <Star />
+      <div className="relative z-10 grid grid-rows-[auto,1fr] min-h-screen w-full">
+        <Nav />
+        <div className="mt-8 px-4 sm:px-8">
+          <ul className="flex flex-col justify-start gap-4 w-full max-w-4xl mx-auto text-sm md:text-base">
+            {PROJECTS.map((project) => (
+              <li
+                key={project.name}
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/15 pb-3"
               >
-                <span>{category}</span>
-                <span
-                  className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
-                    active ? 'bg-slate-950/20 text-slate-950' : 'bg-white/10 text-slate-400'
-                  }`}
-                >
-                  {getCount(category)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fadeIn">
-          {visibleProjects.map((project) => (
-            <article
-              key={project.id}
-              onClick={() => setSelectedProject(project)}
-              className="glass-card-hover cursor-pointer p-5 flex flex-col justify-between gap-4"
-            >
-              <div className="space-y-3.5">
-                <ProjectVisual visualType={project.visualType} />
-
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-cyan-500/15 border border-cyan-400/30 px-2.5 py-0.5 font-mono text-[11px] text-cyan-300">
-                    {project.category}
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-400">
-                    {project.subtitle}
-                  </span>
-                </div>
-
                 <div>
-                  <h2 className="text-xl font-bold text-white leading-snug">
-                    {project.title}
-                  </h2>
-                  <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
-                    {project.hook}
-                  </p>
+                  <span className="font-semibold text-white">{project.name}</span>
+                  <p className="text-zinc-300 text-xs md:text-sm mt-0.5">{project.desc}</p>
                 </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {project.metrics.map((metric) => (
-                    <span
-                      key={metric}
-                      className="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300"
-                    >
-                      {metric}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.slice(0, 5).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-slate-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedProject(project);
-                  }}
-                  className="font-mono text-xs font-semibold text-cyan-300 hover:text-cyan-200 transition"
-                >
-                  Inspect Architecture →
-                </button>
-
-                <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400 transition"
-                    >
-                      Live ↗
-                    </a>
-                  )}
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white hover:border-cyan-400/50 transition"
-                    >
-                      Code ↗
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Earlier Notable Builds */}
-      <section className="space-y-4">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-slate-400">
-            Selected Earlier Builds
-          </p>
-          <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
-            Foundation Full-Stack Repositories
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {ARCHIVE_PROJECTS.map((item) => (
-            <div key={item.title} className="glass-card p-5 flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <h3 className="text-base font-bold text-white">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {item.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {item.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 border-t border-white/10 pt-3">
-                {item.liveUrl && (
-                  <a
-                    href={item.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg bg-cyan-500/20 border border-cyan-400/40 px-3 py-1 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/30 transition"
-                  >
-                    Live ↗
-                  </a>
+                {project.links.length > 0 && (
+                  <div className="flex flex-row items-center gap-1 shrink-0">
+                    {project.links.map((item) => (
+                      <a
+                        key={item.url}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-ghost btn-xs gap-1"
+                        title={item.label}
+                      >
+                        <LinkIcon />
+                        <span className="text-xs">{item.label}</span>
+                      </a>
+                    ))}
+                  </div>
                 )}
-                <a
-                  href={item.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200 hover:border-cyan-400/50 transition"
-                >
-                  GitHub ↗
-                </a>
-              </div>
-            </div>
-          ))}
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
-
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      </div>
     </div>
   );
 }
